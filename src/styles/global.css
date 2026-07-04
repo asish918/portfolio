@@ -2,29 +2,29 @@
 
 /* ============================================================
    Design tokens — "midnight dev room, laptop glow" 
-   Committed color strategy: acid-lime brand carries the surface,
-   warm amber accent for secondary emphasis, near-black base.
+   Committed color strategy: electric indigo-blue brand carries the
+   surface, warm amber accent for secondary emphasis, near-black base.
    OKLCH throughout.
    ============================================================ */
 
 :root {
-  /* --- Core surfaces (near-black, faint cool tint toward the brand) --- */
-  --bg: oklch(0.16 0.012 168);
-  --bg-deep: oklch(0.12 0.01 168);
-  --surface: oklch(0.21 0.016 168);
-  --surface-2: oklch(0.26 0.02 168);
-  --surface-hi: oklch(0.32 0.024 168);
+  /* --- Core surfaces (near-black, faint tint toward the indigo brand) --- */
+  --bg: oklch(0.16 0.012 272);
+  --bg-deep: oklch(0.12 0.01 272);
+  --surface: oklch(0.21 0.016 272);
+  --surface-2: oklch(0.26 0.02 272);
+  --surface-hi: oklch(0.32 0.024 272);
 
   /* --- Text --- */
-  --ink: oklch(0.96 0.01 150);
-  --muted: oklch(0.74 0.018 160);
-  --faint: oklch(0.58 0.02 165);
+  --ink: oklch(0.96 0.01 275);
+  --muted: oklch(0.74 0.022 272);
+  --faint: oklch(0.58 0.026 272);
 
-  /* --- Primary brand: loud acid-lime/spring green (hue ~152) --- */
-  --primary: oklch(0.82 0.19 148);
-  --primary-strong: oklch(0.72 0.2 149);
-  --primary-dim: oklch(0.52 0.14 150);
-  --on-primary: oklch(0.16 0.03 150);
+  /* --- Primary brand: loud electric indigo-blue / periwinkle (hue ~272) --- */
+  --primary: oklch(0.72 0.16 272);
+  --primary-strong: oklch(0.64 0.18 270);
+  --primary-dim: oklch(0.52 0.13 272);
+  --on-primary: oklch(0.18 0.06 272);
 
   /* --- Accent: warm amber (pulled across the wheel) --- */
   --accent: oklch(0.78 0.16 62);
@@ -35,13 +35,13 @@
   --pop: oklch(0.68 0.24 355);
 
   /* --- Lines / borders --- */
-  --line: oklch(0.32 0.02 168);
-  --line-strong: oklch(0.42 0.03 165);
+  --line: oklch(0.32 0.02 272);
+  --line-strong: oklch(0.42 0.03 272);
 
   /* --- Glow / focus --- */
-  --glow-primary: oklch(0.82 0.19 148 / 0.35);
+  --glow-primary: oklch(0.72 0.16 272 / 0.4);
   --glow-accent: oklch(0.78 0.16 62 / 0.3);
-  --focus-ring: oklch(0.82 0.19 148 / 0.9);
+  --focus-ring: oklch(0.72 0.16 272 / 0.9);
 
   /* --- Type --- */
   --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
