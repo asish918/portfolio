@@ -1,0 +1,205 @@
+---
+import { Icon } from "astro-icon/components";
+
+const EMAIL = "hey@asish.dev";
+
+const socials = [
+  {
+    icon: "lucide:github",
+    label: "GitHub",
+    handle: "@asish918",
+    href: "https://github.com/asish918",
+  },
+  {
+    icon: "lucide:linkedin",
+    label: "LinkedIn",
+    handle: "in/asish-mahapatra",
+    href: "https://linkedin.com/in/asish-mahapatra",
+  },
+  {
+    icon: "lucide:twitter",
+    label: "Twitter / X",
+    handle: "@asishbuilds",
+    href: "https://x.com/asishbuilds",
+  },
+];
+---
+
+<section class="section contact" id="contact" data-section="contact">
+  <div class="shell contact__inner reveal">
+    <span class="eyebrow"><Icon name="lucide:send" /> ./say-hi.sh</span>
+    <h2 class="contact__title">
+      Got something that needs building?<br />
+      <span class="contact__title-accent">Let's make it.</span>
+    </h2>
+    <p class="lede contact__lede">
+      Hiring, freelance, or just want to argue about tabs vs. spaces — my inbox
+      is open and I actually reply.
+    </p>
+
+    <div class="contact__actions">
+      <button class="btn btn--primary" data-copy-email data-email={EMAIL}>
+        <Icon name="lucide:mail" />
+        <span data-copy-label>{EMAIL}</span>
+      </button>
+      <a class="btn btn--ghost" href={`mailto:${EMAIL}`}>
+        <Icon name="lucide:at-sign" />
+        <span>Open mail app</span>
+      </a>
+    </div>
+
+    <ul class="contact__socials">
+      {
+        socials.map((s) => (
+          <li>
+            <a class="social" href={s.href} target="_blank" rel="noopener">
+              <span class="social__icon">
+                <Icon name={s.icon} />
+              </span>
+              <span class="social__meta">
+                <span class="social__label">{s.label}</span>
+                <span class="social__handle">{s.handle}</span>
+              </span>
+              <Icon name="lucide:arrow-up-right" class="social__go" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <p class="footer__made">
+        <Icon name="lucide:terminal" />
+        Built from scratch with Astro, vanilla TS, and too much coffee.
+      </p>
+      <p class="footer__copy">© {new Date().getFullYear()} Asish Mahapatra</p>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .contact {
+    padding-bottom: var(--space-lg);
+  }
+  .contact__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .contact__title {
+    font-size: var(--step-4);
+    margin-top: var(--space-sm);
+    max-width: 16ch;
+  }
+  .contact__title-accent {
+    color: var(--primary);
+  }
+  .contact__lede {
+    text-align: center;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: var(--space-lg);
+  }
+
+  .contact__socials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.9rem;
+    width: min(100%, 46rem);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--elev-1);
+    text-align: left;
+    transition:
+      transform var(--dur-mid) var(--ease-out-quart),
+      border-color var(--dur-mid) var(--ease-out-quart),
+      box-shadow var(--dur-mid) var(--ease-out-quart);
+  }
+  .social:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-dim);
+    box-shadow: var(--elev-2);
+  }
+  .social__icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--primary);
+  }
+  .social__icon :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .social__meta {
+    display: grid;
+    flex: 1;
+  }
+  .social__label {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .social__handle {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+  .social__go {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--faint);
+    transition:
+      color var(--dur-fast) var(--ease-out-quart),
+      transform var(--dur-fast) var(--ease-out-quart);
+  }
+  .social:hover .social__go {
+    color: var(--primary);
+    transform: translate(2px, -2px);
+  }
+
+  .footer {
+    margin-top: var(--space-2xl);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-md);
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+  .footer__made {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer__made :global(svg) {
+    width: 1em;
+    height: 1em;
+    color: var(--primary);
+  }
+</style>

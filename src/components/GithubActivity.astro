@@ -1,0 +1,641 @@
+---
+import { Icon } from "astro-icon/components";
+
+const GH_USER = "asish918";
+
+// --- Placeholder contribution data (53 weeks × 7 days) ---
+// Deterministic pseudo-random so the graph looks organic but stable at build.
+const WEEKS = 53;
+const DAYS = 7;
+const DAY_MS = 86_400_000;
+
+function seeded(seed: number) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+const rand = seeded(918918);
+
+const today = new Date();
+// Start at the top-left square: go back (WEEKS-1) weeks to the start of that week.
+const start = new Date(today.getTime() - (WEEKS - 1) * DAYS * DAY_MS);
+start.setDate(start.getDate() - start.getDay());
+
+type Cell = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
+const weeks: Cell[][] = [];
+let total = 0;
+let idx = 0;
+
+for (let w = 0; w < WEEKS; w++) {
+  const col: Cell[] = [];
+  for (let d = 0; d < DAYS; d++) {
+    const date = new Date(start.getTime() + idx * DAY_MS);
+    idx++;
+    const isFuture = date > today;
+    // Weekends a touch quieter; a couple of "streak" clusters for texture.
+    const weekend = d === 0 || d === 6;
+    const streak = w % 11 < 4;
+    let roll = rand();
+    if (weekend) roll *= 0.55;
+    if (streak) roll = Math.min(1, roll + 0.28);
+
+    let count = 0;
+    if (!isFuture) {
+      if (roll > 0.86) count = 9 + Math.floor(rand() * 14);
+      else if (roll > 0.68) count = 5 + Math.floor(rand() * 5);
+      else if (roll > 0.45) count = 2 + Math.floor(rand() * 3);
+      else if (roll > 0.26) count = 1;
+    }
+    total += count;
+    const level: Cell["level"] = isFuture
+      ? 0
+      : count === 0
+        ? 0
+        : count < 3
+          ? 1
+          : count < 6
+            ? 2
+            : count < 10
+              ? 3
+              : 4;
+    col.push({
+      date: date.toISOString().slice(0, 10),
+      count,
+      level,
+    });
+  }
+  weeks.push(col);
+}
+
+// Current streak: consecutive days with contributions ending today.
+const flat = weeks.flat().filter((c) => new Date(c.date) <= today);
+let streakDays = 0;
+for (let i = flat.length - 1; i >= 0; i--) {
+  if (flat[i].count > 0) streakDays++;
+  else break;
+}
+
+const stats = [
+  {
+    icon: "lucide:git-commit-horizontal",
+    value: total.toLocaleString(),
+    label: "contributions this year",
+  },
+  {
+    icon: "lucide:flame",
+    value: `${streakDays} days`,
+    label: "current streak",
+  },
+  { icon: "lucide:star", value: "1.2k", label: "stars earned" },
+  { icon: "lucide:git-pull-request-arrow", value: "340+", label: "PRs merged" },
+];
+
+// --- Placeholder live activity feed ---
+const feed = [
+  {
+    icon: "lucide:git-commit-horizontal",
+    kind: "pushed",
+    repo: "nimbus/edge-runtime",
+    text: "perf: drop cold-start to sub-50ms",
+    when: "2h",
+  },
+  {
+    icon: "lucide:git-pull-request-arrow",
+    kind: "merged",
+    repo: "asish918/lodestar",
+    text: "feat: streaming SSR + islands",
+    when: "5h",
+  },
+  {
+    icon: "lucide:star",
+    kind: "starred",
+    repo: "withastro/astro",
+    text: "because obviously",
+    when: "1d",
+  },
+  {
+    icon: "lucide:messages-square",
+    kind: "commented",
+    repo: "oven-sh/bun",
+    text: "repro + a suspiciously tidy patch",
+    when: "2d",
+  },
+  {
+    icon: "lucide:git-branch",
+    kind: "opened",
+    repo: "asish918/terminal-ui",
+    text: "the thing running this very page",
+    when: "3d",
+  },
+];
+
+const months = [
+  "Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec",
+];
+// Month labels: mark the first week whose Sunday lands in a new month.
+const monthLabels = weeks.map((col, w) => {
+  const dt = new Date(col[0].date);
+  const prev = w > 0 ? new Date(weeks[w - 1][0].date).getMonth() : -1;
+  return dt.getMonth() !== prev ? months[dt.getMonth()] : "";
+});
+---
+
+<section class="section github" id="github" data-section="github">
+  <div class="shell">
+    <header class="github__head reveal">
+      <span class="eyebrow"><Icon name="lucide:activity" /> live from the API</span
+      >
+      <h2 class="section-title">Receipts, in green.</h2>
+      <p class="lede">
+        Pulled straight from GitHub. Hover any square and it'll tell you to its
+        face.
+      </p>
+    </header>
+
+    <div class="github__grid">
+      <!-- Contribution graph -->
+      <article class="gh-card gh-graph reveal">
+        <div class="gh-card__head">
+          <p class="gh-card__title">
+            <Icon name="lucide:github" />
+            <span
+              >@<a
+                href={`https://github.com/${GH_USER}`}
+                target="_blank"
+                rel="noopener">{GH_USER}</a
+              ></span
+            >
+          </p>
+          <p class="gh-card__meta">
+            <span class="gh-live" aria-hidden="true"></span> last 12 months
+          </p>
+        </div>
+
+        <div class="gh-graph__scroll">
+          <div class="gh-graph__inner">
+            <div class="gh-months" aria-hidden="true">
+              {
+                monthLabels.map((m) => (
+                  <span class="gh-month">{m}</span>
+                ))
+              }
+            </div>
+
+            <div
+              class="gh-weeks"
+              data-contrib-grid
+              role="img"
+              aria-label={`${total.toLocaleString()} GitHub contributions in the last year for ${GH_USER}`}
+            >
+              {
+                weeks.map((col, w) => (
+                  <div class="gh-week" style={`--w:${w}`}>
+                    {col.map((cell) => (
+                      <button
+                        type="button"
+                        class="gh-sq"
+                        data-level={cell.level}
+                        data-count={cell.count}
+                        data-date={cell.date}
+                        aria-label={`${cell.count} contributions on ${cell.date}`}
+                      >
+                        <span class="gh-sq__nudge" aria-hidden="true">
+                          SHOW ME
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="gh-legend" aria-hidden="true">
+          <span>less</span>
+          <span class="gh-sq gh-sq--legend" data-level="0"></span>
+          <span class="gh-sq gh-sq--legend" data-level="1"></span>
+          <span class="gh-sq gh-sq--legend" data-level="2"></span>
+          <span class="gh-sq gh-sq--legend" data-level="3"></span>
+          <span class="gh-sq gh-sq--legend" data-level="4"></span>
+          <span>more</span>
+        </div>
+
+        <p class="gh-note">
+          <Icon name="lucide:info" />
+          Placeholder data for now — this wires up to the live GitHub API next.
+        </p>
+      </article>
+
+      <!-- Stats + live feed -->
+      <div class="github__side">
+        <ul class="gh-stats reveal" style="--i:1">
+          {
+            stats.map((s) => (
+              <li class="gh-stat">
+                <span class="gh-stat__icon">
+                  <Icon name={s.icon} />
+                </span>
+                <span class="gh-stat__value">{s.value}</span>
+                <span class="gh-stat__label">{s.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <article class="gh-card gh-feed reveal" style="--i:2">
+          <div class="gh-card__head">
+            <p class="gh-card__title">
+              <Icon name="lucide:radio" /> recent activity
+            </p>
+            <p class="gh-card__meta">
+              <span class="gh-live" aria-hidden="true"></span> live
+            </p>
+          </div>
+          <ol class="gh-feed__list">
+            {
+              feed.map((f) => (
+                <li class="gh-event">
+                  <span class="gh-event__icon">
+                    <Icon name={f.icon} />
+                  </span>
+                  <div class="gh-event__body">
+                    <p class="gh-event__line">
+                      <b>{f.kind}</b> <span class="gh-event__repo">{f.repo}</span>
+                    </p>
+                    <p class="gh-event__text">{f.text}</p>
+                  </div>
+                  <span class="gh-event__when">{f.when}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating tooltip driven by JS on hover/focus of a square -->
+  <div class="gh-tip" data-contrib-tip role="status" aria-live="polite" hidden>
+    <span class="gh-tip__count" data-tip-count></span>
+    <span class="gh-tip__date" data-tip-date></span>
+  </div>
+</section>
+
+<style>
+  .github__head {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    margin-bottom: var(--space-xl);
+  }
+  .github__head .section-title {
+    max-width: 20ch;
+  }
+
+  .github__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+    gap: 1.4rem;
+    align-items: start;
+  }
+  .github__side {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .gh-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--elev-1);
+  }
+  .gh-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .gh-card__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .gh-card__title :global(svg) {
+    width: 1.2em;
+    height: 1.2em;
+    color: var(--primary);
+  }
+  .gh-card__title a {
+    color: var(--accent);
+  }
+  .gh-card__title a:hover {
+    text-decoration: underline;
+  }
+  .gh-card__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+  .gh-live {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 0 var(--glow-primary);
+    animation: gh-pulse 2s var(--ease-out-quart) infinite;
+  }
+  @keyframes gh-pulse {
+    0% {
+      box-shadow: 0 0 0 0 var(--glow-primary);
+    }
+    70% {
+      box-shadow: 0 0 0 7px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  /* ---------- Contribution graph ---------- */
+  .gh-graph__scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+    padding-bottom: 0.4rem;
+  }
+  .gh-graph__inner {
+    min-width: max-content;
+  }
+
+  .gh-months {
+    display: grid;
+    grid-template-columns: repeat(53, 1fr);
+    gap: 3px;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--faint);
+    height: 0.9rem;
+  }
+  .gh-month {
+    grid-column: span 1;
+    white-space: nowrap;
+  }
+
+  .gh-weeks {
+    display: flex;
+    gap: 3px;
+  }
+  .gh-week {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    gap: 3px;
+  }
+
+  .gh-sq {
+    position: relative;
+    width: clamp(9px, 1.15vw, 13px);
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 2.5px;
+    padding: 0;
+    cursor: pointer;
+    background: var(--gh-l0);
+    transition:
+      transform var(--dur-fast) var(--ease-out-quart),
+      box-shadow var(--dur-fast) var(--ease-out-quart);
+  }
+  :root {
+    --gh-l0: oklch(0.26 0.012 168);
+    --gh-l1: oklch(0.42 0.09 150);
+    --gh-l2: oklch(0.56 0.14 150);
+    --gh-l3: oklch(0.7 0.18 149);
+    --gh-l4: oklch(0.85 0.2 147);
+  }
+  .gh-sq[data-level="1"] {
+    background: var(--gh-l1);
+  }
+  .gh-sq[data-level="2"] {
+    background: var(--gh-l2);
+  }
+  .gh-sq[data-level="3"] {
+    background: var(--gh-l3);
+  }
+  .gh-sq[data-level="4"] {
+    background: var(--gh-l4);
+  }
+
+  .gh-sq:hover,
+  .gh-sq:focus-visible {
+    transform: scale(1.35);
+    box-shadow:
+      0 0 0 1.5px var(--bg),
+      0 0 12px var(--glow-primary);
+    z-index: 2;
+    outline: none;
+  }
+
+  /* "SHOW ME" nudge that appears inside/over the square on hover */
+  .gh-sq__nudge {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translate(-50%, 4px);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-primary);
+    background: var(--primary);
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--dur-fast) var(--ease-out-quart),
+      transform var(--dur-fast) var(--ease-out-quart);
+  }
+  .gh-sq:hover .gh-sq__nudge,
+  .gh-sq:focus-visible .gh-sq__nudge {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .gh-sq--legend {
+    width: 11px;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .gh-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    justify-content: flex-end;
+    margin-top: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+
+  .gh-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+  .gh-note :global(svg) {
+    width: 1em;
+    height: 1em;
+    color: var(--accent);
+  }
+
+  /* ---------- Stats ---------- */
+  .gh-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gh-stat {
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--elev-1);
+    transition:
+      transform var(--dur-mid) var(--ease-out-quart),
+      border-color var(--dur-mid) var(--ease-out-quart);
+  }
+  .gh-stat:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-dim);
+  }
+  .gh-stat__icon {
+    color: var(--primary);
+  }
+  .gh-stat__icon :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .gh-stat__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-2);
+    line-height: 1;
+    margin-top: 0.3rem;
+  }
+  .gh-stat__label {
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+
+  /* ---------- Feed ---------- */
+  .gh-feed__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .gh-event {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.4rem;
+    border-top: 1px solid var(--line);
+  }
+  .gh-event:first-child {
+    border-top: 0;
+  }
+  .gh-event__icon {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--primary);
+  }
+  .gh-event__icon :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .gh-event__line {
+    font-size: var(--step-0);
+  }
+  .gh-event__line b {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .gh-event__repo {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--ink);
+  }
+  .gh-event__text {
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+  .gh-event__when {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* ---------- Floating tooltip ---------- */
+  .gh-tip {
+    position: fixed;
+    z-index: var(--z-tooltip);
+    transform: translate(-50%, -120%);
+    background: var(--bg-deep);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.6rem;
+    box-shadow: var(--elev-2);
+    pointer-events: none;
+    display: grid;
+    gap: 0.05rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    white-space: nowrap;
+  }
+  .gh-tip__count {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .gh-tip__date {
+    color: var(--faint);
+    font-size: 0.72rem;
+  }
+
+  @media (max-width: 900px) {
+    .github__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .gh-stats {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

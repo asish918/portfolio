@@ -1,0 +1,181 @@
+---
+import { Icon } from "astro-icon/components";
+
+const facts = [
+  {
+    icon: "lucide:coffee",
+    label: "Fuel source",
+    value: "Coffee, mostly. Occasionally spite.",
+  },
+  {
+    icon: "lucide:bug",
+    label: "Favorite bug",
+    value: "The one that was actually a feature.",
+  },
+  {
+    icon: "lucide:moon-star",
+    label: "Peak hours",
+    value: "That suspiciously productive 11pm–1am window.",
+  },
+  {
+    icon: "lucide:keyboard",
+    label: "Editor religion",
+    value: "Vim keybinds in everything. No, I can't stop.",
+  },
+];
+
+const stack = [
+  "TypeScript",
+  "React",
+  "Node",
+  "Astro",
+  "Postgres",
+  "Go",
+  "Docker",
+  "AWS",
+];
+---
+
+<section class="section about" id="about" data-section="about">
+  <div class="shell about__grid">
+    <div class="about__lead reveal">
+      <span class="eyebrow"><Icon name="lucide:sparkles" /> whoami</span>
+      <h2 class="section-title">
+        I make software that <span class="hl">works</span> — and, if I'm
+        honest, software that's a little bit <span class="hl hl--accent"
+          >show-off</span
+        >.
+      </h2>
+
+      <div class="about__prose">
+        <p>
+          I'm a full-stack engineer who treats <em>"how it feels"</em> as a
+          real requirement, not a nice-to-have. I like the unglamorous parts —
+          the migration that doesn't lose data, the API that returns a sensible
+          error, the deploy that doesn't page anyone at 3am — and I like the
+          flashy parts too. Yes, this whole page runs a real terminal. No, I
+          couldn't help myself.
+        </p>
+        <p>
+          Give me an ambiguous problem and a blank repo and I'm genuinely happy.
+          I ship, I measure, I delete the code that didn't earn its keep, and I
+          leave things faster and friendlier than I found them.
+        </p>
+      </div>
+
+      <ul class="about__stack" aria-label="Tools I reach for">
+        {stack.map((s) => <li class="chip">{s}</li>)}
+      </ul>
+    </div>
+
+    <ul class="about__facts">
+      {
+        facts.map((f, i) => (
+          <li class="fact reveal" style={`--i: ${i}`}>
+            <span class="fact__icon" aria-hidden="true">
+              <Icon name={f.icon} />
+            </span>
+            <div>
+              <p class="fact__label">{f.label}</p>
+              <p class="fact__value">{f.value}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .hl {
+    color: var(--primary);
+  }
+  .hl--accent {
+    color: var(--accent);
+  }
+
+  .about__prose {
+    margin-top: var(--space-md);
+    display: grid;
+    gap: var(--space-sm);
+    max-width: 60ch;
+    color: var(--muted);
+  }
+  .about__prose em {
+    font-style: normal;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .about__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: var(--space-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  .about__facts {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--elev-1);
+    transition:
+      transform var(--dur-mid) var(--ease-out-quart),
+      border-color var(--dur-mid) var(--ease-out-quart),
+      box-shadow var(--dur-mid) var(--ease-out-quart);
+  }
+  .fact:hover {
+    transform: translateX(6px);
+    border-color: var(--primary-dim);
+    box-shadow: var(--elev-2);
+  }
+  .fact__icon {
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    flex: none;
+    border-radius: var(--radius-sm);
+    background: color-mix(in oklch, var(--primary) 14%, var(--surface-2));
+    color: var(--primary);
+  }
+  .fact__icon :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .fact__label {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--faint);
+  }
+  .fact__value {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 860px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

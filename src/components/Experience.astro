@@ -1,0 +1,320 @@
+---
+import { Icon } from "astro-icon/components";
+
+const roles = [
+  {
+    company: "Nimbus Labs",
+    role: "Senior Software Engineer",
+    period: "2023 — Present",
+    icon: "lucide:rocket",
+    summary:
+      "Tech lead for the platform team. Went from 'shipping features' to 'owning the systems features depend on'.",
+    points: [
+      "Led the rewrite of the ingestion pipeline to a streaming architecture, cutting median event latency from 9s to under 400ms.",
+      "Set the front-end architecture direction — design-system tokens, typed API layer, and a testing bar the whole team now holds.",
+      "Mentored three engineers from mid to senior; two now lead their own areas.",
+      "Owned on-call reliability for the quarter we hit 99.98% uptime — and wrote the runbooks that made it boring.",
+    ],
+  },
+  {
+    company: "Fathom Interactive",
+    role: "Software Engineer",
+    period: "2021 — 2023",
+    icon: "lucide:git-merge",
+    summary:
+      "Full-stack product engineer. This is where I learned that the hard part is rarely the code.",
+    points: [
+      "Shipped the self-serve onboarding flow that lifted trial-to-paid conversion by 28%.",
+      "Migrated a 400k-line monolith to a modular service boundary without a single customer-facing outage.",
+      "Introduced feature flags and trunk-based delivery; deploy frequency went from weekly to ~15×/day.",
+      "Built the internal admin tooling engineers actually enjoyed using — the highest compliment there is.",
+    ],
+  },
+  {
+    company: "Bracket & Co.",
+    role: "Junior Developer",
+    period: "2019 — 2021",
+    icon: "lucide:sprout",
+    summary:
+      "First real job. Absorbed everything, broke a few things, fixed more than I broke.",
+    points: [
+      "Owned bug triage and shipped my first production feature in week two (a date picker — I still respect date pickers).",
+      "Automated the release checklist into CI, saving the team roughly a day a week.",
+      "Paired relentlessly, asked the 'dumb' questions, and turned code review comments into a personal curriculum.",
+    ],
+  },
+];
+---
+
+<section class="section experience" id="experience" data-section="experience">
+  <div class="shell">
+    <header class="experience__head reveal">
+      <span class="eyebrow"
+        ><Icon name="lucide:git-branch" /> git log --career</span
+      >
+      <h2 class="section-title">A commit history of getting better.</h2>
+      <p class="lede">
+        Not a résumé dump — the actual through-line of how the work, and the
+        scope, kept growing.
+      </p>
+    </header>
+
+    <ol class="timeline" data-timeline>
+      <span class="timeline__spine" aria-hidden="true">
+        <span class="timeline__spine-fill" data-timeline-fill></span>
+      </span>
+
+      {
+        roles.map((r, i) => (
+          <li
+            class="tl-item reveal"
+            data-side={i % 2 === 0 ? "left" : "right"}
+            style={`--i: ${i}`}
+          >
+            <span class="tl-node" aria-hidden="true">
+              <Icon name={r.icon} />
+            </span>
+
+            <article class="tl-card">
+              <div class="tl-card__top">
+                <p class="tl-card__period">
+                  <Icon name="lucide:calendar" />
+                  {r.period}
+                </p>
+                <h3 class="tl-card__role">{r.role}</h3>
+                <p class="tl-card__company">
+                  <Icon name="lucide:building-2" />
+                  {r.company}
+                </p>
+              </div>
+
+              <p class="tl-card__summary">{r.summary}</p>
+
+              <ul class="tl-card__points">
+                {r.points.map((p) => (
+                  <li>
+                    <Icon name="lucide:check" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .experience__head {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    margin-bottom: var(--space-2xl);
+  }
+  .experience__head .section-title,
+  .experience__head .lede {
+    max-width: 30ch;
+  }
+  .experience__head .lede {
+    max-width: 52ch;
+  }
+
+  .timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .timeline__spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .timeline__spine-fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleY(var(--fill, 0));
+    transform-origin: top center;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+    box-shadow: 0 0 16px var(--glow-primary);
+    will-change: transform;
+  }
+
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tl-item[data-side="left"] .tl-card {
+    grid-column: 1;
+    margin-right: clamp(2rem, 4vw, 3.5rem);
+  }
+  .tl-item[data-side="right"] .tl-card {
+    grid-column: 2;
+    margin-left: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .tl-node {
+    position: absolute;
+    top: 0.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-timeline);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 2px solid var(--line-strong);
+    color: var(--primary);
+    box-shadow: var(--elev-2);
+    transition:
+      border-color var(--dur-mid) var(--ease-out-quart),
+      box-shadow var(--dur-mid) var(--ease-out-quart),
+      transform var(--dur-mid) var(--ease-out-quart);
+  }
+  .tl-node :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .tl-item.is-in .tl-node {
+    border-color: var(--primary);
+    box-shadow:
+      var(--elev-2),
+      0 0 0 4px color-mix(in oklch, var(--primary) 18%, transparent),
+      0 0 26px var(--glow-primary);
+    transform: translateX(-50%) scale(1.06);
+  }
+
+  .tl-card {
+    position: relative;
+    padding: 1.5rem 1.6rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--elev-1);
+    transition:
+      transform var(--dur-mid) var(--ease-out-quart),
+      border-color var(--dur-mid) var(--ease-out-quart),
+      box-shadow var(--dur-mid) var(--ease-out-quart);
+  }
+  .tl-card::after {
+    /* connector nib pointing to the spine */
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transform: rotate(45deg);
+  }
+  .tl-item[data-side="left"] .tl-card::after {
+    right: -0.5rem;
+    border-left: 0;
+    border-bottom: 0;
+  }
+  .tl-item[data-side="right"] .tl-card::after {
+    left: -0.5rem;
+    border-right: 0;
+    border-top: 0;
+  }
+  .tl-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-dim);
+    box-shadow: var(--elev-3);
+  }
+
+  .tl-card__period {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--accent);
+  }
+  .tl-card__period :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+  .tl-card__role {
+    font-size: var(--step-2);
+    margin-top: 0.5rem;
+  }
+  .tl-card__company {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tl-card__company :global(svg) {
+    width: 1em;
+    height: 1em;
+    color: var(--primary);
+  }
+  .tl-card__summary {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .tl-card__points {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+  }
+  .tl-card__points li {
+    display: flex;
+    gap: 0.6rem;
+    color: var(--ink);
+    font-size: var(--step-0);
+    line-height: 1.5;
+  }
+  .tl-card__points :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    margin-top: 0.28em;
+    color: var(--primary);
+  }
+
+  @media (max-width: 780px) {
+    .timeline__spine {
+      left: 1.5rem;
+    }
+    .tl-item {
+      grid-template-columns: 1fr;
+    }
+    .tl-item[data-side="left"] .tl-card,
+    .tl-item[data-side="right"] .tl-card {
+      grid-column: 1;
+      margin: 0 0 0 3.75rem;
+    }
+    .tl-node {
+      left: 1.5rem;
+    }
+    .tl-item[data-side="left"] .tl-card::after,
+    .tl-item[data-side="right"] .tl-card::after {
+      left: -0.5rem;
+      right: auto;
+      border: 1px solid var(--line);
+      border-right: 0;
+      border-top: 0;
+    }
+  }
+</style>
