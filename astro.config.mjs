@@ -5,8 +5,7 @@ import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://asish918.github.io",
-  base: "/portfolio",
+  site: "https://asishm.tech",
   integrations: [icon()],
   vite: {
     plugins: [tailwindcss()],
