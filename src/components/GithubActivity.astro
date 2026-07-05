@@ -2,130 +2,21 @@
 import { Icon } from "astro-icon/components";
 
 const GH_USER = "asish918";
-
-// --- Placeholder contribution data (53 weeks × 7 days) ---
-// Deterministic pseudo-random so the graph looks organic but stable at build.
 const WEEKS = 53;
 const DAYS = 7;
-const DAY_MS = 86_400_000;
 
-function seeded(seed: number) {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
-const rand = seeded(918918);
+// Static skeleton: 53 weeks × 7 days, all level-0.
+// The client-side script hydrates these with real data.
+const skeletonWeeks = Array.from({ length: WEEKS }, (_, w) =>
+  Array.from({ length: DAYS }, (_, d) => ({
+    w,
+    d,
+    id: `sq-${w}-${d}`,
+  })),
+);
 
-const today = new Date();
-// Start at the top-left square: go back (WEEKS-1) weeks to the start of that week.
-const start = new Date(today.getTime() - (WEEKS - 1) * DAYS * DAY_MS);
-start.setDate(start.getDate() - start.getDay());
-
-type Cell = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
-const weeks: Cell[][] = [];
-let total = 0;
-let idx = 0;
-
-for (let w = 0; w < WEEKS; w++) {
-  const col: Cell[] = [];
-  for (let d = 0; d < DAYS; d++) {
-    const date = new Date(start.getTime() + idx * DAY_MS);
-    idx++;
-    const isFuture = date > today;
-    // Weekends a touch quieter; a couple of "streak" clusters for texture.
-    const weekend = d === 0 || d === 6;
-    const streak = w % 11 < 4;
-    let roll = rand();
-    if (weekend) roll *= 0.55;
-    if (streak) roll = Math.min(1, roll + 0.28);
-
-    let count = 0;
-    if (!isFuture) {
-      if (roll > 0.86) count = 9 + Math.floor(rand() * 14);
-      else if (roll > 0.68) count = 5 + Math.floor(rand() * 5);
-      else if (roll > 0.45) count = 2 + Math.floor(rand() * 3);
-      else if (roll > 0.26) count = 1;
-    }
-    total += count;
-    const level: Cell["level"] = isFuture
-      ? 0
-      : count === 0
-        ? 0
-        : count < 3
-          ? 1
-          : count < 6
-            ? 2
-            : count < 10
-              ? 3
-              : 4;
-    col.push({
-      date: date.toISOString().slice(0, 10),
-      count,
-      level,
-    });
-  }
-  weeks.push(col);
-}
-
-// --- Placeholder live activity feed ---
-const feed = [
-  {
-    icon: "lucide:git-commit-horizontal",
-    kind: "pushed",
-    repo: "nimbus/edge-runtime",
-    text: "perf: drop cold-start to sub-50ms",
-    when: "2h",
-  },
-  {
-    icon: "lucide:git-pull-request-arrow",
-    kind: "merged",
-    repo: "asish918/lodestar",
-    text: "feat: streaming SSR + islands",
-    when: "5h",
-  },
-  {
-    icon: "lucide:star",
-    kind: "starred",
-    repo: "withastro/astro",
-    text: "because obviously",
-    when: "1d",
-  },
-  {
-    icon: "lucide:messages-square",
-    kind: "commented",
-    repo: "oven-sh/bun",
-    text: "repro + a suspiciously tidy patch",
-    when: "2d",
-  },
-  {
-    icon: "lucide:git-branch",
-    kind: "opened",
-    repo: "asish918/terminal-ui",
-    text: "the thing running this very page",
-    when: "3d",
-  },
-];
-
-const months = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-// Month labels: mark the first week whose Sunday lands in a new month.
-const monthLabels = weeks.map((col, w) => {
-  const dt = new Date(col[0].date);
-  const prev = w > 0 ? new Date(weeks[w - 1][0].date).getMonth() : -1;
-  return dt.getMonth() !== prev ? months[dt.getMonth()] : "";
-});
+// Render 53 empty month-label spans; the script fills in the real labels.
+const monthLabels = Array.from({ length: WEEKS }, () => "");
 ---
 
 <section class="section github" id="github" data-section="github">
@@ -141,108 +32,89 @@ const monthLabels = weeks.map((col, w) => {
       </p>
     </header>
 
-    <div class="github__grid">
-      <!-- Contribution graph -->
-      <article class="gh-card gh-graph reveal">
-        <div class="gh-card__head">
-          <p class="gh-card__title">
-            <Icon name="lucide:github" />
-            <span
-              >@<a
-                href={`https://github.com/${GH_USER}`}
-                target="_blank"
-                rel="noopener">{GH_USER}</a
-              ></span
-            >
-          </p>
-          <p class="gh-card__meta">
-            <b class="gh-card__total">{total.toLocaleString()}</b>
-            <span>contributions this year</span>
-          </p>
-        </div>
+    <!-- Contribution graph -->
+    <article class="gh-card gh-graph reveal">
+      <div class="gh-card__head">
+        <p class="gh-card__title">
+          <Icon name="lucide:github" />
+          <span
+            >@<a
+              href={`https://github.com/${GH_USER}`}
+              target="_blank"
+              rel="noopener">{GH_USER}</a
+            ></span
+          >
+        </p>
+        <p class="gh-card__meta">
+          <b class="gh-card__total" data-gh-total>0</b>
+          <span>contributions this year</span>
+        </p>
+      </div>
 
-        <div class="gh-graph__scroll">
-          <div class="gh-graph__inner">
-            <div class="gh-months" aria-hidden="true">
-              {monthLabels.map((m) => <span class="gh-month">{m}</span>)}
-            </div>
+      <div class="gh-graph__scroll">
+        <div class="gh-graph__inner">
+          <div class="gh-months" aria-hidden="true">
+            {monthLabels.map((m) => <span class="gh-month">{m}</span>)}
+          </div>
 
-            <div
-              class="gh-weeks"
-              data-contrib-grid
-              role="img"
-              aria-label={`${total.toLocaleString()} GitHub contributions in the last year for ${GH_USER}`}
-            >
-              {
-                weeks.map((col, w) => (
-                  <div class="gh-week" style={`--w:${w}`}>
-                    {col.map((cell) => (
-                      <button
-                        type="button"
-                        class="gh-sq"
-                        data-level={cell.level}
-                        data-count={cell.count}
-                        data-date={cell.date}
-                        aria-label={`${cell.count} contributions on ${cell.date}`}
-                      >
-                        <span class="gh-sq__nudge" aria-hidden="true">
-                          SHOW ME
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                ))
-              }
-            </div>
+          <div
+            class="gh-weeks"
+            data-contrib-grid
+            role="img"
+            aria-label={`GitHub contributions in the last year for ${GH_USER}`}
+          >
+            {
+              skeletonWeeks.map((col, w) => (
+                <div class="gh-week" style={`--w:${w}`}>
+                  {col.map((cell) => (
+                    <button
+                      type="button"
+                      class="gh-sq"
+                      data-level="0"
+                      data-count="0"
+                      data-date=""
+                      aria-label="loading…"
+                    >
+                      <span class="gh-sq__nudge" aria-hidden="true">
+                        SHOW ME
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ))
+            }
           </div>
         </div>
+      </div>
 
-        <div class="gh-legend" aria-hidden="true">
-          <span>less</span>
-          <span class="gh-sq gh-sq--legend" data-level="0"></span>
-          <span class="gh-sq gh-sq--legend" data-level="1"></span>
-          <span class="gh-sq gh-sq--legend" data-level="2"></span>
-          <span class="gh-sq gh-sq--legend" data-level="3"></span>
-          <span class="gh-sq gh-sq--legend" data-level="4"></span>
-          <span>more</span>
-        </div>
+      <div class="gh-legend" aria-hidden="true">
+        <span>less</span>
+        <span class="gh-sq gh-sq--legend" data-level="0"></span>
+        <span class="gh-sq gh-sq--legend" data-level="1"></span>
+        <span class="gh-sq gh-sq--legend" data-level="2"></span>
+        <span class="gh-sq gh-sq--legend" data-level="3"></span>
+        <span class="gh-sq gh-sq--legend" data-level="4"></span>
+        <span>more</span>
+      </div>
 
-        <p class="gh-note">
-          <Icon name="lucide:info" />
-          Placeholder data for now — this wires up to the live GitHub API next.
-        </p>
-      </article>
+      <p class="gh-note" data-gh-graph-status hidden>
+        <Icon name="lucide:info" />
+        <span data-gh-graph-status-text></span>
+      </p>
 
-      <!-- Live feed -->
-      <article class="gh-card gh-feed reveal" style="--i:1">
-        <div class="gh-card__head">
-          <p class="gh-card__title">
-            <Icon name="lucide:radio" /> recent activity
-          </p>
-          <p class="gh-card__meta">
-            <span class="gh-live" aria-hidden="true"></span> live
-          </p>
-        </div>
-        <ol class="gh-feed__list">
-          {
-            feed.map((f) => (
-              <li class="gh-event">
-                <span class="gh-event__icon">
-                  <Icon name={f.icon} />
-                </span>
-                <div class="gh-event__body">
-                  <p class="gh-event__line">
-                    <b>{f.kind}</b> <span class="gh-event__repo">{f.repo}</span>
-                  </p>
-                  <p class="gh-event__text">{f.text}</p>
-                </div>
-                <span class="gh-event__when">{f.when}</span>
-              </li>
-            ))
-          }
-        </ol>
-      </article>
-    </div>
+      <p class="gh-note gh-note--private">
+        <Icon name="lucide:eye-off" />
+        <span
+          >The API only rats out my public commits — the majority live behind
+          closed doors. For the full picture,{" "}
+          <a
+            href={`https://github.com/${GH_USER}`}
+            target="_blank"
+            rel="noopener noreferrer">stalk me on GitHub</a
+          > directly.</span
+        >
+      </p>
+    </article>
   </div>
 
   <!-- Floating tooltip driven by JS on hover/focus of a square -->
@@ -251,6 +123,96 @@ const monthLabels = weeks.map((col, w) => {
     <span class="gh-tip__date" data-tip-date></span>
   </div>
 </section>
+
+<script>
+  import { fetchContributions } from "../lib/github";
+
+  const token = import.meta.env.PUBLIC_GITHUB_TOKEN as string | undefined;
+  const MONTH_NAMES = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+
+  function setGraphError(msg: string) {
+    const el = document.querySelector<HTMLElement>("[data-gh-graph-status]");
+    const text = document.querySelector("[data-gh-graph-status-text]");
+    if (el && text) {
+      text.textContent = msg;
+      el.hidden = false;
+    }
+  }
+
+  async function hydrateGraph() {
+    if (!token) {
+      setGraphError("GitHub token not configured.");
+      return;
+    }
+    try {
+      const data = await fetchContributions(token);
+
+      // Update total
+      const totalEl = document.querySelector("[data-gh-total]");
+      if (totalEl) totalEl.textContent = data.total.toLocaleString();
+
+      // Update aria-label
+      const grid = document.querySelector("[data-contrib-grid]");
+      if (grid)
+        grid.setAttribute(
+          "aria-label",
+          `${data.total.toLocaleString()} GitHub contributions in the last year`,
+        );
+
+      // Update each square
+      const weeks = document.querySelectorAll<HTMLElement>(".gh-week");
+      data.weeks.forEach((week, wi) => {
+        const weekEl = weeks[wi];
+        if (!weekEl) return;
+        const squares = weekEl.querySelectorAll<HTMLElement>(".gh-sq");
+        week.days.forEach((day, di) => {
+          const sq = squares[di];
+          if (!sq) return;
+          sq.dataset.level = String(day.level);
+          sq.dataset.count = String(day.count);
+          sq.dataset.date = day.date;
+          sq.setAttribute(
+            "aria-label",
+            `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`,
+          );
+        });
+      });
+
+      // Hydrate month labels
+      const monthSpans = document.querySelectorAll<HTMLElement>(".gh-month");
+      let lastMonth = -1;
+      data.weeks.forEach((week, wi) => {
+        const span = monthSpans[wi];
+        if (!span) return;
+        const firstDay = week.days[0];
+        if (!firstDay?.date) return;
+        const month = new Date(firstDay.date).getUTCMonth();
+        if (month !== lastMonth) {
+          span.textContent = MONTH_NAMES[month];
+          lastMonth = month;
+        }
+      });
+    } catch (err) {
+      console.warn("GitHub contributions fetch failed:", err);
+      setGraphError("GitHub data unavailable.");
+    }
+  }
+
+  hydrateGraph();
+</script>
 
 <style>
   .github__head {
@@ -263,23 +225,9 @@ const monthLabels = weeks.map((col, w) => {
     max-width: 20ch;
   }
 
-  .github__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-    gap: 1.4rem;
-    align-items: stretch;
-  }
   .gh-graph {
     display: flex;
     flex-direction: column;
-  }
-  /* Graph defines the row height; the feed matches it and scrolls internally.
-     height:0 + min-height:100% keeps the feed's own content out of grid track
-     sizing, so a long feed never stretches the contribution graph. */
-  .github__grid > .gh-feed {
-    align-self: stretch;
-    height: 0;
-    min-height: 100%;
   }
 
   .gh-card {
@@ -288,11 +236,6 @@ const monthLabels = weeks.map((col, w) => {
     border-radius: var(--radius-lg);
     padding: 1.4rem 1.5rem;
     box-shadow: var(--elev-1);
-  }
-  .gh-feed {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
   }
   .gh-card__head {
     display: flex;
@@ -334,25 +277,6 @@ const monthLabels = weeks.map((col, w) => {
     font-size: var(--step-1);
     line-height: 1;
     color: var(--primary);
-  }
-  .gh-live {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--primary);
-    box-shadow: 0 0 0 0 var(--glow-primary);
-    animation: gh-pulse 2s var(--ease-out-quart) infinite;
-  }
-  @keyframes gh-pulse {
-    0% {
-      box-shadow: 0 0 0 0 var(--glow-primary);
-    }
-    70% {
-      box-shadow: 0 0 0 7px transparent;
-    }
-    100% {
-      box-shadow: 0 0 0 0 transparent;
-    }
   }
 
   /* ---------- Contribution graph ---------- */
@@ -492,74 +416,18 @@ const monthLabels = weeks.map((col, w) => {
     width: 1em;
     height: 1em;
     color: var(--accent);
+    flex-shrink: 0;
   }
-
-  /* ---------- Feed ---------- */
-  .gh-feed__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    flex: 1;
-    min-height: 0;
-    gap: 0.2rem;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-    /* Fade the bottom edge to hint the list keeps going. */
-    mask-image: linear-gradient(
-      to bottom,
-      #000 calc(100% - 2.2rem),
-      transparent 100%
-    );
+  .gh-note--private {
+    display: inline-flex;
   }
-  .gh-event {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: start;
-    gap: 0.75rem;
-    padding: 0.7rem 0.4rem;
-    border-top: 1px solid var(--line);
-  }
-  .gh-event:first-child {
-    border-top: 0;
-  }
-  .gh-event__icon {
-    display: grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface-2);
+  .gh-note--private :global(a) {
     color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
-  .gh-event__icon :global(svg) {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-  .gh-event__line {
-    font-size: var(--step-0);
-  }
-  .gh-event__line b {
+  .gh-note--private :global(a:hover) {
     color: var(--accent);
-    font-weight: 600;
-  }
-  .gh-event__repo {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--ink);
-  }
-  .gh-event__text {
-    font-size: var(--step--1);
-    color: var(--faint);
-  }
-  .gh-event__when {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    color: var(--faint);
-    white-space: nowrap;
   }
 
   /* ---------- Floating tooltip ---------- */
@@ -586,21 +454,6 @@ const monthLabels = weeks.map((col, w) => {
   .gh-tip__date {
     color: var(--faint);
     font-size: 0.72rem;
-  }
-
-  @media (max-width: 960px) {
-    .github__grid {
-      grid-template-columns: 1fr;
-    }
-    /* Stacked: no sibling defines the height, so let the feed size naturally. */
-    .github__grid > .gh-feed {
-      height: auto;
-      min-height: 0;
-    }
-    .gh-feed__list {
-      overflow-y: visible;
-      mask-image: none;
-    }
   }
 
   /* Below ~560px, 53 weeks of fixed squares overflow the viewport. Instead of
