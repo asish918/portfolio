@@ -446,6 +446,17 @@ function initCopyEmail() {
   const original = label?.textContent ?? email;
   let resetTimer: number | undefined;
 
+  // Lock the label to its initial (widest) width so swapping to the shorter
+  // "copied" message never reflows the button narrower and back.
+  if (label) {
+    const lockWidth = () => {
+      label.style.minWidth = "";
+      label.style.minWidth = `${label.getBoundingClientRect().width}px`;
+    };
+    if (document.fonts?.ready) document.fonts.ready.then(lockWidth);
+    else lockWidth();
+  }
+
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(email);

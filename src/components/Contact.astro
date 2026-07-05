@@ -104,6 +104,14 @@ const socials = [
     margin-top: var(--space-lg);
   }
 
+  /* The copy button swaps its label to a shorter "copied" message on click;
+     JS locks this span's min-width to the email's width so the button never
+     reflows. Centering keeps the shorter message balanced in that space. */
+  [data-copy-label] {
+    display: inline-block;
+    text-align: center;
+  }
+
   .contact__socials {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

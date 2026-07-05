@@ -602,4 +602,38 @@ const monthLabels = weeks.map((col, w) => {
       mask-image: none;
     }
   }
+
+  /* Below ~560px, 53 weeks of fixed squares overflow the viewport. Instead of
+     scrolling, condense the graph to a fit-to-width bird's-eye view: squares
+     flex down to whatever fills the card, gaps tighten, and the scroll +
+     hover-nudge affordances (irrelevant on touch) drop away. */
+  @media (max-width: 560px) {
+    .gh-graph__scroll {
+      overflow-x: hidden;
+      padding-bottom: 0;
+    }
+    .gh-graph__inner {
+      min-width: 0;
+    }
+    .gh-months {
+      gap: 2px;
+      font-size: 0.54rem;
+    }
+    .gh-weeks {
+      gap: 2px;
+    }
+    .gh-week {
+      gap: 2px;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .gh-sq {
+      width: auto;
+      min-width: 0;
+      border-radius: 2px;
+    }
+    .gh-sq__nudge {
+      display: none;
+    }
+  }
 </style>
