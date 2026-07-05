@@ -44,9 +44,13 @@
   --focus-ring: oklch(0.72 0.16 272 / 0.9);
 
   /* --- Type --- */
-  --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SF Mono", monospace;
-  --font-body: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SF Mono",
+    monospace;
+  --font-body:
+    "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
 
   /* Fluid display scale, bounded (max <= ~2.5x min, ceiling <= 6rem) */
   --step--1: clamp(0.83rem, 0.79rem + 0.2vw, 0.94rem);

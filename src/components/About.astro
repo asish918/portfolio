@@ -5,7 +5,7 @@ const facts = [
   {
     icon: "lucide:coffee",
     label: "Fuel source",
-    value: "Coffee, mostly. Occasionally spite.",
+    value: "Coffee, mostly. Occasionally Coke Zero.",
   },
   {
     icon: "lucide:bug",
@@ -23,17 +23,6 @@ const facts = [
     value: "Vim keybinds in everything. No, I can't stop.",
   },
 ];
-
-const stack = [
-  "TypeScript",
-  "React",
-  "Node",
-  "Astro",
-  "Postgres",
-  "Go",
-  "Docker",
-  "AWS",
-];
 ---
 
 <section class="section about" id="about" data-section="about">
@@ -41,31 +30,24 @@ const stack = [
     <div class="about__lead reveal">
       <span class="eyebrow"><Icon name="lucide:sparkles" /> whoami</span>
       <h2 class="section-title">
-        I make software that <span class="hl">works</span> — and, if I'm
-        honest, software that's a little bit <span class="hl hl--accent"
-          >show-off</span
-        >.
+        I make software that <span class="hl">works</span>.
       </h2>
 
       <div class="about__prose">
         <p>
-          I'm a full-stack engineer who treats <em>"how it feels"</em> as a
-          real requirement, not a nice-to-have. I like the unglamorous parts —
-          the migration that doesn't lose data, the API that returns a sensible
-          error, the deploy that doesn't page anyone at 3am — and I like the
-          flashy parts too. Yes, this whole page runs a real terminal. No, I
-          couldn't help myself.
+          I'm a full-stack engineer who treats <em>"how it feels"</em> as a real requirement,
+          not a nice-to-have. I like the unglamorous parts — the migration that doesn't
+          lose data, the API that returns a sensible error and is fast, the deploy
+          that doesn't page anyone at 3am — and I like the flashy parts too. Yes,
+          this whole page is kinda flashy.
         </p>
         <p>
           Give me an ambiguous problem and a blank repo and I'm genuinely happy.
-          I ship, I measure, I delete the code that didn't earn its keep, and I
-          leave things faster and friendlier than I found them.
+          I ship, I measure and correct AI slop, I delete the code that didn't
+          earn its keep, and I leave things faster and friendlier than I found
+          them.
         </p>
       </div>
-
-      <ul class="about__stack" aria-label="Tools I reach for">
-        {stack.map((s) => <li class="chip">{s}</li>)}
-      </ul>
     </div>
 
     <ul class="about__facts">
@@ -112,15 +94,6 @@ const stack = [
     font-style: normal;
     color: var(--ink);
     font-weight: 600;
-  }
-
-  .about__stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: var(--space-md);
-    padding: 0;
-    list-style: none;
   }
 
   .about__facts {

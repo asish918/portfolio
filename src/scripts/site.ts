@@ -7,10 +7,14 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
-  root.querySelector<T>(sel);
-const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
-  Array.from(root.querySelectorAll<T>(sel));
+const $ = <T extends Element = HTMLElement>(
+  sel: string,
+  root: ParentNode = document,
+) => root.querySelector<T>(sel);
+const $$ = <T extends Element = HTMLElement>(
+  sel: string,
+  root: ParentNode = document,
+) => Array.from(root.querySelectorAll<T>(sel));
 
 /* ============================================================
    1. Laptop open animation
@@ -91,6 +95,7 @@ function initTerminal() {
     help: () => [
       "available commands:",
       "  <b>about</b>       who I am (jumps to the section)",
+      "  <b>stack</b>       the tools I build with",
       "  <b>experience</b>  my career timeline",
       "  <b>projects</b>    a few things I've built",
       "  <b>github</b>      live contribution activity",
@@ -110,6 +115,10 @@ function initTerminal() {
     about: () => {
       scrollToSection("about");
       return ["<span class='tline__ok'>→</span> opening about…"];
+    },
+    stack: () => {
+      scrollToSection("stack");
+      return ["<span class='tline__ok'>→</span> cat stack.json…"];
     },
     experience: () => {
       scrollToSection("experience");
@@ -160,15 +169,13 @@ function initTerminal() {
       "<span class='tline__muted'>(this incident will be reported. to nobody.)</span>",
     ],
     ls: () => [
-      "about/  experience/  github/  contact/  <span class='tline__accent'>secrets.env</span>",
+      "about/  stack/  experience/  github/  contact/  <span class='tline__accent'>secrets.env</span>",
     ],
     "cat secrets.env": () => [
       "<span class='tline__accent'>TABS_OR_SPACES=spaces</span>",
       "<span class='tline__muted'># fight me</span>",
     ],
-    exit: () => [
-      "you can't leave. there's still a contact section to see.",
-    ],
+    exit: () => ["you can't leave. there's still a contact section to see."],
   };
 
   const easterEggAliases: Record<string, keyof typeof commands> = {
@@ -241,7 +248,11 @@ function initTerminal() {
    ============================================================ */
 function initReveal() {
   const items = $$(".reveal");
-  if (!items.length || prefersReducedMotion || !("IntersectionObserver" in window)) {
+  if (
+    !items.length ||
+    prefersReducedMotion ||
+    !("IntersectionObserver" in window)
+  ) {
     items.forEach((el) => el.classList.add("is-in"));
     return;
   }
@@ -309,7 +320,9 @@ function initNav() {
         entries.forEach((entry) => {
           const id = "#" + (entry.target as HTMLElement).id;
           const active = entry.isIntersecting && entry.intersectionRatio > 0.4;
-          byHash.get(id)?.forEach((a) => a.toggleAttribute("data-active", active));
+          byHash
+            .get(id)
+            ?.forEach((a) => a.toggleAttribute("data-active", active));
         });
       },
       { threshold: [0.4], rootMargin: "-30% 0px -50% 0px" },

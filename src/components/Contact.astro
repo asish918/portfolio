@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 
-const EMAIL = "hey@asish.dev";
+const EMAIL = "asishmahapatra918@gmail.com";
 
 const socials = [
   {
@@ -13,14 +13,8 @@ const socials = [
   {
     icon: "lucide:linkedin",
     label: "LinkedIn",
-    handle: "in/asish-mahapatra",
-    href: "https://linkedin.com/in/asish-mahapatra",
-  },
-  {
-    icon: "lucide:twitter",
-    label: "Twitter / X",
-    handle: "@asishbuilds",
-    href: "https://x.com/asishbuilds",
+    handle: "in/asishmahapatra918",
+    href: "https://www.linkedin.com/in/asishmahapatra918",
   },
 ];
 ---
@@ -30,11 +24,11 @@ const socials = [
     <span class="eyebrow"><Icon name="lucide:send" /> ./say-hi.sh</span>
     <h2 class="contact__title">
       Got something that needs building?<br />
-      <span class="contact__title-accent">Let's make it.</span>
+      <span class="contact__title-accent">Let's make it!</span>
     </h2>
     <p class="lede contact__lede">
-      Hiring, freelance, or just want to argue about tabs vs. spaces — my inbox
-      is open and I actually reply.
+      Hiring, or just want to argue about tabs vs. spaces — my inbox is open and
+      I do reply.
     </p>
 
     <div class="contact__actions">
@@ -71,8 +65,10 @@ const socials = [
   <footer class="footer">
     <div class="shell footer__inner">
       <p class="footer__made">
-        <Icon name="lucide:terminal" />
-        Built from scratch with Astro, vanilla TS, and too much coffee.
+        Built with
+        <Icon name="lucide:heart" class="footer__heart" aria-label="love" />
+        and too much
+        <Icon name="lucide:coffee" aria-label="coffee" />
       </p>
       <p class="footer__copy">© {new Date().getFullYear()} Asish Mahapatra</p>
     </div>
@@ -195,11 +191,38 @@ const socials = [
   .footer__made {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.35em;
   }
   .footer__made :global(svg) {
-    width: 1em;
-    height: 1em;
+    width: 1.05em;
+    height: 1.05em;
     color: var(--primary);
+    vertical-align: -0.15em;
+  }
+  .footer__made :global(.footer__heart) {
+    color: var(--accent);
+    fill: var(--accent);
+    animation: footer-heartbeat 2.4s var(--ease-out-quart) infinite;
+  }
+
+  @keyframes footer-heartbeat {
+    0%,
+    32%,
+    100% {
+      transform: scale(1);
+    }
+    12% {
+      transform: scale(1.22);
+    }
+    22% {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer__made :global(.footer__heart) {
+      animation: none;
+    }
   }
 </style>
