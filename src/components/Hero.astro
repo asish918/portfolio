@@ -15,6 +15,14 @@ import { Icon } from "astro-icon/components";
         things for living — and I clearly enjoy it a little too much.
       </p>
 
+      <p class="hero__now">
+        <span class="hero__now-dot" aria-hidden="true"></span>
+        <span class="hero__now-label">currently</span>
+        <span class="hero__now-role"
+          >SDE-2 <span class="hero__now-at">@</span> Kickdrum</span
+        >
+      </p>
+
       <div class="hero__actions">
         <a class="btn btn--primary" href="/resume.pdf" download>
           <Icon name="lucide:download" />
@@ -196,6 +204,50 @@ import { Icon } from "astro-icon/components";
     font-style: normal;
     color: var(--primary);
     font-weight: 700;
+  }
+
+  /* ---------- Current role status ---------- */
+  .hero__now {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: var(--space-md);
+    padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklch, var(--primary) 10%, var(--surface));
+    border: 1px solid color-mix(in oklch, var(--primary) 24%, var(--line));
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1;
+    box-shadow: var(--elev-1);
+  }
+  .hero__now-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 60%, transparent);
+    animation: now-pulse 2.4s var(--ease-out-quart) infinite;
+  }
+  @keyframes now-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 55%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.5rem transparent;
+    }
+  }
+  .hero__now-label {
+    color: var(--faint);
+  }
+  .hero__now-role {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .hero__now-at {
+    color: var(--accent);
   }
 
   .hero__actions {
@@ -554,6 +606,12 @@ import { Icon } from "astro-icon/components";
     }
     50% {
       transform: translateY(4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__now-dot {
+      animation: none;
     }
   }
 

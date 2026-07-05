@@ -110,7 +110,7 @@ function initTerminal() {
     whoami: () => [
       "<span class='tline__ok'>asish mahapatra</span> — software engineer.",
       "builds fast, weird, well-made things for the web.",
-      "currently: senior engineer @ Nimbus Labs.",
+      "currently: SDE-2 @ Kickdrum.",
     ],
     about: () => {
       scrollToSection("about");
