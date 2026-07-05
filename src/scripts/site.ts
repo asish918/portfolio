@@ -145,7 +145,7 @@ function initTerminal() {
     },
     resume: () => {
       const a = document.createElement("a");
-      a.href = "/resume.pdf";
+      a.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/resume.pdf`;
       a.download = "";
       document.body.appendChild(a);
       a.click();
