@@ -249,9 +249,10 @@ kbd {
 .term__command { margin-top: 0.4em; color: #fff; }
 .term__command::before { content: "~ ❯ "; color: #7df0c4; }
 .term__error { color: #ff9aa8; }
+.term__success { color: #7df0c4; font-weight: 700; }
 .term__help { display: grid; grid-template-columns: max-content 1fr; gap: 0 1.5em; }
 .term__list { display: flex; flex-wrap: wrap; gap: 0.1em 1.2em; }
-.term__list button { color: #f9c846; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+.term__list :is(a, button) { color: #f9c846; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
 .term form { display: flex; gap: 0.6em; color: #7df0c4; }
 .term input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: #fff; font: inherit; caret-color: #f9c846; caret-shape: block; outline: none; }
 .term:focus-within { box-shadow: 0 0 0 2px #7df0c4; }

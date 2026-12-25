@@ -3,7 +3,7 @@ import { goTo } from "../actions";
 import { LINKS, PROJECTS } from "../data/career";
 
 interface Line {
-  kind?: "command" | "error" | "quiet";
+  kind?: "command" | "error" | "quiet" | "success";
   body: ReactNode;
 }
 
@@ -75,6 +75,21 @@ export function useTerminal(onOpen: (project: string) => void): TerminalState {
       { body: <>github {external(LINKS.github, "@asish918")}</> },
       { body: <>linkedin {external(LINKS.linkedin, "in/asishmahapatra918")}</> },
     ],
+    hire: () => [
+      quiet("[sudo] password for recruiter: ********"),
+      { kind: "success", body: "Access granted. Excellent choice." },
+      {
+        body: (
+          <span className="term__list">
+            <button type="button" onClick={() => goTo("contact")}>
+              Say hello
+            </button>
+            {external(LINKS.resume, "Read the resume")}
+            {external(LINKS.linkedin, "Find me on LinkedIn")}
+          </span>
+        ),
+      },
+    ],
     sudo: () => [
       { kind: "error", body: "Nice try. You don't have root here." },
       quiet("(This incident will be reported. To nobody.)"),
@@ -100,7 +115,7 @@ export function useTerminal(onOpen: (project: string) => void): TerminalState {
     if (cmd) history.current.push(text);
     cursor.current = history.current.length;
     if (cmd === "clear") return clear();
-    const key = cmd === "" ? "help" : cmd.startsWith("sudo") || cmd.startsWith("rm ") ? "sudo" : (aliases[cmd] ?? cmd);
+    const key = cmd === "" ? "help" : /^(sudo )?hire\b/.test(cmd) ? "hire" : cmd.startsWith("sudo") || cmd.startsWith("rm ") ? "sudo" : (aliases[cmd] ?? cmd);
     const out = Object.hasOwn(commands, key)
       ? commands[key]!()
       : [{ kind: "error" as const, body: `command not found: ${text}. Try help.` }];

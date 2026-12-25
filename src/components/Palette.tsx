@@ -15,6 +15,7 @@ interface Props {
 /** Replies for people who type shell commands into anything with a cursor. */
 function reply(input: string): string {
   const cmd = input.trim().toLowerCase();
+  if (/^(sudo )?hire\b/.test(cmd)) return "Access granted. Excellent choice. My email is in Contact.";
   if (cmd.startsWith("sudo") || cmd.startsWith("rm ")) return "Nice try. You don't have root here.";
   if (cmd === "ls") return "about/  career/  toolbox/  contact/  secrets.env";
   if (cmd === "cat secrets.env") return "TABS_OR_SPACES=spaces  # fight me";

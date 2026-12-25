@@ -21,8 +21,8 @@ builds fast, weird, well-made things.
 about/  career/  toolbox/  contact/  secrets.env
 
 ~ ❯ sudo hire asish
-Nice try. You don't have root here.
-(This incident will be reported. To nobody.)
+[sudo] password for recruiter: ********
+Access granted. Excellent choice.
 ```
 
 ## The tour
