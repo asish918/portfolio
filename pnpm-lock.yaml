@@ -201,6 +201,9 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@fontsource-variable/baloo-2':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
@@ -210,6 +213,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.4.0
         version: 6.4.0(vite@8.4.5)
+      fontkit:
+        specifier: ^3.1.1
+        version: 3.1.1
       oxlint:
         specifier: ^1.99.0
         version: 1.99.0
@@ -227,6 +233,9 @@ importers:
         version: 5.1.2(vite@8.4.5)
 
 packages:
+
+  '@fontsource-variable/baloo-2@5.3.1':
+    resolution: {integrity: sha512-Hb/tOhwssg0B8uYDTqnqHDcLrOukyTsCDQJMwroGfKg55OnelriNvXiokHxwuru9HELliwkSUPwLshjLY+EosQ==}
 
   '@fontsource-variable/national-park@5.3.1':
     resolution: {integrity: sha512-JAEkPaRo0Ngx5vWjc0f0TOyIMPKha1dPNY6o5ZUM4hqTJRiu4h4d2nP/WSB6NpnI8a76+7EAwGdFsygN+0gzFA==}
@@ -823,6 +832,9 @@ packages:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
 
+  brotli@2.2.0:
+    resolution: {integrity: sha512-rgAdFn9g2B2bY1zSaojrjamA6aa7zrt8iFfGr4rziJv6aCg2CT5beDXo15vXv+tM3qRI6kiOPfZOUtfaLCK/8w==}
+
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
@@ -843,6 +855,9 @@ packages:
   detect-node-es@1.1.0:
     resolution: {integrity: sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==}
 
+  dfa@2.0.0:
+    resolution: {integrity: sha512-4Z/ig4JY/6CyXaPvkjuJu7q5+6SikugixA/1wf/52A9Z+WOJr8NFKd60pv6KCwsdVdDmCCE3JrGwPFYxNcw8xw==}
+
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
@@ -861,6 +876,12 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
+
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
+
+  fontkit@3.1.1:
+    resolution: {integrity: sha512-ztxqBijRfmdAWqz2hNaPxQizUei5PiSBX/wuE9zbBpreOmyUMIyemE74PVjO7uxK5Dly4kTIpddC2fqIwqt+OA==}
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -1040,6 +1061,9 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
+  restructure@3.0.2:
+    resolution: {integrity: sha512-gSfoiOEA0VPE6Tukkrr7I0RBdE0s7H1eFCDBk05l1KIQT1UIKNc5JZy6jdyW6eYH3aR3g5b3PuL77rq0hvwtAw==}
+
   rolldown@1.5.1:
     resolution: {integrity: sha512-KWyt0TfYKmhdnGQk1+fXT2KWrH6bwdBL3hbUk4or2hA5NO3pVaKSY4905CwzntZi1pXIp9tcKNazviqlm0JAwQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -1074,6 +1098,13 @@ packages:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
+
+  unicode-properties@2.0.2:
+    resolution: {integrity: sha512-7MWOxBC6aT/+xeMKjdnp3GEuAMLmu0uRGD3jAN3PrGnjKynnellVkvQ6OYdeSIBwSdo67+zvgs1//7Qenb9iSA==}
+
+  unicode-trie@3.0.0:
+    resolution: {integrity: sha512-Cy+7EIpopVQ7ZCVZ8dFo1fmTk1lHMNxY62SeEhxsVEmISZEryEGgKSLzz6z6pquJXXopamfpi2AzsDCJ7KmAOA==}
+    engines: {node: '>=20.17.0'}
 
   use-callback-ref@1.3.3:
     resolution: {integrity: sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==}
@@ -1185,6 +1216,8 @@ packages:
     hasBin: true
 
 snapshots:
+
+  '@fontsource-variable/baloo-2@5.3.1': {}
 
   '@fontsource-variable/national-park@5.3.1': {}
 
@@ -1556,6 +1589,8 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
+  brotli@2.2.0: {}
+
   chai@6.3.0: {}
 
   cmdk@1.1.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
@@ -1576,6 +1611,8 @@ snapshots:
 
   detect-node-es@1.1.0: {}
 
+  dfa@2.0.0: {}
+
   es-module-lexer@2.3.2: {}
 
   estree-walker@3.0.3:
@@ -1587,6 +1624,17 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  fflate@0.8.4: {}
+
+  fontkit@3.1.1:
+    dependencies:
+      brotli: 2.2.0
+      dfa: 2.0.0
+      fflate: 0.8.4
+      restructure: 3.0.2
+      unicode-properties: 2.0.2
+      unicode-trie: 3.0.0
 
   fsevents@2.3.3:
     optional: true
@@ -1727,6 +1775,8 @@ snapshots:
 
   react@19.3.1: {}
 
+  restructure@3.0.2: {}
+
   rolldown@1.5.1:
     dependencies:
       '@oxc-project/types': 0.163.0
@@ -1789,6 +1839,14 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.1.2
       '@typescript/typescript-win32-arm64': 7.1.2
       '@typescript/typescript-win32-x64': 7.1.2
+
+  unicode-properties@2.0.2:
+    dependencies:
+      unicode-trie: 3.0.0
+
+  unicode-trie@3.0.0:
+    dependencies:
+      fflate: 0.8.4
 
   use-callback-ref@1.3.3(@types/react@19.3.4)(react@19.3.1):
     dependencies:

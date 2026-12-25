@@ -62,6 +62,7 @@ You need Node 26 and pnpm.
 | `pnpm build` | Type-checks, bundles, and prerenders to `dist/` |
 | `pnpm preview` | Serves that build |
 | `pnpm test` and `pnpm lint` | What CI runs before every deploy |
+| `pnpm readme <folder>` | Redraws my GitHub profile README into a clone of `asish918/asish918` |
 | `pnpm og` | Redraws the share image from the real hero. Build first |
 
 ## Under the lid

@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .prerender && node scripts/prerender.mjs",
     "og": "node scripts/og.mjs",
+    "readme": "node scripts/profile.mjs",
     "preview": "vite preview",
     "lint": "oxlint src scripts",
     "test": "vitest run"
@@ -20,9 +21,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource-variable/baloo-2": "^5.3.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "fontkit": "^3.1.1",
     "oxlint": "^1.99.0",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
