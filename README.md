@@ -94,6 +94,6 @@ Logos from [Iconify's "logos" set](https://icon-sets.iconify.design/logos/) (CC0
 <div align="center">
 <br />
 
-Built with too much coffee in Bengaluru. <kbd>:wq</kbd>
+Built with too much ❤️ for tech and ☕ in Bengaluru. <kbd>:wq</kbd>
 
 </div>

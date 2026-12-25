@@ -479,6 +479,14 @@ kbd {
 .swap[data-on] svg:last-child { opacity: 1; transform: none; filter: none; }
 .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 1.5rem; padding: 0.4rem 1.25rem; border-radius: 14px; background: var(--glass); }
 .footer a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 700; }
+.footer__built { text-align: center; }
+.footer__built > span:not(.sr-only) { white-space: nowrap; }
+.footer__built svg { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+.footer__built .footer__heart { color: #e5484d; fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer__heart { animation: heartbeat 1.8s var(--ease-in-out) infinite; }
+}
+@keyframes heartbeat { 0%, 40%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } 22% { transform: scale(1); } 30% { transform: scale(1.1); } }
 [data-theme="night"] .footer img { background: #fff; border-radius: 6px; padding: 1px; }
 .plain { padding: 2rem; background: var(--surface); }
 

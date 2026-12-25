@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
+import { ArrowUpRight, Check, CodeXml, Coffee, Copy, Heart, MapPin, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { copyEmail } from "../actions";
 import { LINKS } from "../data/career";
@@ -69,8 +69,21 @@ export function Contact() {
             <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         ))}
-        <p>
-          Built with too much coffee in Bengaluru. <kbd>:wq</kbd>
+        <p className="footer__built">
+          Built with too much <Heart className="footer__heart" aria-hidden="true" />
+          <span className="sr-only">love</span> for{" "}
+          <span>
+            tech <CodeXml aria-hidden="true" />
+          </span>{" "}
+          and{" "}
+          <span>
+            coffee <Coffee aria-hidden="true" />
+          </span>{" "}
+          in{" "}
+          <span>
+            Bengaluru <MapPin aria-hidden="true" />
+          </span>{" "}
+          <kbd>:wq</kbd>
         </p>
       </footer>
     </section>
