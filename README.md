@@ -1,46 +1,13 @@
-# Astro Starter Kit: Basics
+# Portfolio
 
-```sh
-bun create astro@latest -- --template basics
-```
+Static React site (Vite, TypeScript), prerendered to HTML at build time.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- `pnpm dev`: local development
+- `pnpm build`: outputs `dist/`, which works at a domain root or in a subfolder
+- `pnpm og`: redraw the share preview image (`public/og.png`) after changing the hero; build first
+- `pnpm preview`: serve the build
+- `pnpm test`, `pnpm lint`
 
-## 🚀 Project Structure
+All career content lives in `src/data/career.ts`. A new project also needs a drawing in `src/components/Landmarks.tsx`, and any new technology needs an icon in `src/components/ToolIcon.tsx`. `pnpm test` checks for both. The resume is `public/asish-mahapatra-resume.pdf`.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command               | Action                                           |
-| :-------------------- | :----------------------------------------------- |
-| `bun install`         | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Pushing to `main` lints, tests, builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). To build for another host, set `SITE_URL=https://your.site/` so shared links show their preview image.

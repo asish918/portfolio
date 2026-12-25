@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asish Mahapatra, Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Asish Mahapatra, a Senior Software Engineer in Bengaluru. Real-time systems, AWS and AI-assisted delivery, on a laptop you can type on."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Asish Mahapatra" />
+    <meta property="og:title" content="Asish Mahapatra, Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="My portfolio: real-time systems, AWS and AI-assisted delivery. The laptop works. Go on, type something."
+    />
+    <meta property="og:image" content="./og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Asish Mahapatra, Senior Software Engineer who ships, next to a laptop whose keyboard spells the name." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fbfaf3" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem("theme"); } catch {}
+        document.documentElement.dataset.theme =
+          saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
